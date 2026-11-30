@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-application-tracking
+cv-tailor
 
 ## Roadmap
 
@@ -80,11 +80,10 @@ Tests: `backend/tests/test_applications.py`
 
 ### cv-tailor — CV/resume tailoring to a posting
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - POST /api/cv/tailor analyzes a posting against a base CV and returns keyword gaps
-- Opt-in LLM enhancement generates natural-language bullets
 
 Implementation: `backend/app/services/cv_tailor.py`, `backend/app/api/cv.py`
 

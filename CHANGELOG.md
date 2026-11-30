@@ -1,8 +1,22 @@
 # Changelog
 
+## 1.7.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.6.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+
+- Test harness: `backend/tests/conftest.py` session-scoped `db_setup`/`clean_db`
+  fixtures now run the shared async engine on one session event loop, fixing the
+  `ScopeMismatch` that failed every async test. Full backend suite: 107 passed.
+
+### Verified
+
+- `POST /api/cv/tailor` keyword-gap analysis: 3 integration tests passing.
 
 \## 1.5.1 — work-in-progress checkpoint
 

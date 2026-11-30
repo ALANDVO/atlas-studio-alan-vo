@@ -28,12 +28,26 @@ from app.models.orm import Application, AuditLog, LabelingExample, Posting, Scor
 ALL_MODELS = [Application, AuditLog, ScoringRun, LabelingExample, Posting]
 
 
+@pytest.fixture(scope="session")
+def _db_engine():
+    """Session-scoped event loop backing the shared async engine.
+
+    The module-level async engine binds its connections to the loop that first
+    uses them. Every async test and fixture must therefore run on one loop for
+    the whole session; pytest-asyncio only provides a function-scoped loop by
+    default, which raises ScopeMismatch when a session-scoped fixture requests
+    it.
+    """
+    return asyncio.new_event_loop()
+
+
 @pytest.fixture(scope="session", autouse=True)
-async def db_setup():
-    """Create tables once for the test session."""
-    await init_db()
+def db_setup(_db_engine):
+    """Create tables once for the test session (runs on the session loop)."""
+    _db_engine.run_until_complete(init_db())
     yield
-    await engine.dispose()
+    _db_engine.run_until_complete(engine.dispose())
+    _db_engine.close()
     test_db = os.path.join(os.path.dirname(_BACKEND_DIR), "test_atlas.db")
     if os.path.exists("test_atlas.db"):
         os.remove("test_atlas.db")
@@ -42,13 +56,17 @@ async def db_setup():
 
 
 @pytest.fixture(autouse=True)
-async def clean_db():
+def clean_db(_db_engine):
     """Clean all tables and sessions before each test."""
     _SESSIONS.clear()
-    async with AsyncSessionFactory() as session:
-        for model in ALL_MODELS:
-            await session.execute(text(f"DELETE FROM {model.__tablename__}"))
-        await session.commit()
+
+    async def _wipe() -> None:
+        async with AsyncSessionFactory() as session:
+            for model in ALL_MODELS:
+                await session.execute(text(f"DELETE FROM {model.__tablename__}"))
+            await session.commit()
+
+    _db_engine.run_until_complete(_wipe())
 
 
 @pytest.fixture
