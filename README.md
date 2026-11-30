@@ -1,6 +1,6 @@
 # Atlas Studio — Alan Vo | AI & Machine Learning
 
-Current version: `1.6.0`.
+Current version: `1.7.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -61,7 +61,9 @@ score.
    Without `LLM_API_KEY` it returns a clear `501` error — it never fabricates a
    response.
 
-> Application-tracking and CV-tailoring workflows are planned milestones, not
+> Application outcome tracking (`/api/applications`) and CV tailoring
+> (`POST /api/cv/tailor`, deterministic keyword-gap analysis) are implemented.
+> Opt-in LLM bullet enhancement and a CV-tailor UI are planned milestones, not
 > yet implemented. See [PLAN.md](PLAN.md).
 
 ## Architecture

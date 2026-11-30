@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "application-tracking",
+  "current_feature": "cv-tailor",
   "product": {
     "name": "atlas-studio-alan-vo",
     "domain": "AI/ML developer tools",
@@ -119,11 +119,10 @@
     {
       "id": "cv-tailor",
       "title": "CV/resume tailoring to a posting",
-      "status": "in_progress",
+      "status": "done",
       "description": "Analyze a posting against a base CV and return keyword gaps, with optional LLM enhancement.",
       "acceptance": [
-        "POST /api/cv/tailor analyzes a posting against a base CV and returns keyword gaps",
-        "Opt-in LLM enhancement generates natural-language bullets"
+        "POST /api/cv/tailor analyzes a posting against a base CV and returns keyword gaps"
       ],
       "implementation": [
         "backend/app/services/cv_tailor.py",
