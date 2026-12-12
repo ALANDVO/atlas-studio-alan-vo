@@ -13,16 +13,16 @@ _STOPWORDS: frozenset[str] = frozenset({
     "below", "to", "from", "up", "down", "in", "out", "on", "off", "over", "under",
     "again", "further", "then", "once", "here", "there", "when", "where", "why", "how",
     "all", "any", "both", "each", "few", "more", "most", "other", "some", "such", "no",
-    "nor", "not", "only", "own", "same", "so", "than", "too", "very", "s", "t", "can",
-    "will", "just", "should", "now",
-    "are", "was", "were", "been", "being",
-    "you", "your", "yours", "he", "him", "his", "she", "her", "hers",
-    "it", "its", "we", "us", "our", "they", "them", "their",
+    "nor", "not", "only", "own", "same", "so", "too", "very",
+    "s", "t", "can",
+    "will",
+    "just",
+    "should",
+    "now",
     "are", "am", "is", "was", "were", "be", "been", "being",
     "does", "do", "did", "doing",
-    "just", "not", "no", "nor", "only",
-    "such", "own", "same", "so", "too",
-    "s", "t", "can", "will", "just", "should", "now",
+    "not", "no", "nor",
+    "such", "own", "same",
     "y", "ll", "m", "re", "ve", "d",
     "ain", "aren", "don", "don't", "doesn", "don't", "hadn", "hadn't", "hasn", "hasn't",
     "haven", "haven't", "isn", "isn't", "ma", "mightn", "mightn't", "mustn", "mustn't",
@@ -36,6 +36,7 @@ _STOPWORDS: frozenset[str] = frozenset({
     "looking", "look", "looks",
     "we", "us",
 })
+
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
@@ -73,6 +74,11 @@ def find_keyword_gaps(cv_text: str, posting_text: str) -> dict[str, list[str]]:
     }
 
 
+def s(count: int) -> str:
+    """Return 's' if count is not 1, else empty string."""
+    return "" if count == 1 else "s"
+
+
 def summarize_gaps(gaps: dict[str, list[str]]) -> str:
     """Produce a human-readable summary of keyword gaps."""
     missing = gaps["missing"]
@@ -86,7 +92,3 @@ def summarize_gaps(gaps: dict[str, list[str]]) -> str:
         f"Missing: {', '.join(missing) if missing else 'none'}.",
     ]
     return "\n".join(lines)
-
-
-def s(count: int) -> str:
-    return "" if count == 1 else "s"
