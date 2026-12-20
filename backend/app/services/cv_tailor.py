@@ -67,8 +67,8 @@ def find_keyword_gaps(cv_text: str, posting_text: str) -> dict[str, list[str]]:
     missing = sorted(posting_terms - cv_terms)
 
     return {
-        "cv_terms": cv_terms,
-        "posting_terms": posting_terms,
+        "cv_terms": sorted(cv_terms),
+        "posting_terms": sorted(posting_terms),
         "present": present,
         "missing": missing,
     }

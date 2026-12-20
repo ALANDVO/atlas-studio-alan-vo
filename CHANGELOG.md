@@ -1,8 +1,21 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+
+- Fixed type annotation consistency in `find_keyword_gaps()` (`backend/app/services/cv_tailor.py`): ensured all return values are `list[str]` as declared in the type annotation `-> dict[str, list[str]]` (previously `cv_terms` and `posting_terms` were returned as `set[str]`).
+
+### Verified
+
+- `POST /api/cv/tailor` keyword-gap analysis: 3 integration tests passing.
+
 
 ## 1.7.0 — work-in-progress checkpoint
 
