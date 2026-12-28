@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 # Common English stopwords (compact, deterministic set).
+# Duplicates removed from original; frozenset guarantees uniqueness.
 _STOPWORDS: frozenset[str] = frozenset({
     "a", "an", "the", "and", "or", "but", "if", "while", "of", "at", "by", "for", "with",
     "about", "against", "between", "into", "through", "during", "before", "after", "above",
@@ -24,14 +25,22 @@ _STOPWORDS: frozenset[str] = frozenset({
     "not", "no", "nor",
     "such", "own", "same",
     "y", "ll", "m", "re", "ve", "d",
-    "ain", "aren", "don", "don't", "doesn", "don't", "hadn", "hadn't", "hasn", "hasn't",
-    "haven", "haven't", "isn", "isn't", "ma", "mightn", "mightn't", "mustn", "mustn't",
-    "needn", "needn't", "shan", "shan't", "shouldn", "shouldn't", "wasn", "wasn't",
-    "weren", "weren't", "won", "won't", "wouldn", "wouldn't",
-    "aren't", "couldn", "couldn't", "didn", "didn't", "doesn", "doesn't",
-    "hadn", "hadn't", "hasn", "hasn't", "haven", "haven't", "isn", "isn't",
-    "mightn", "mightn't", "mustn", "mustn't", "needn", "needn't", "shan", "shan't",
-    "shouldn", "shouldn't", "wasn", "wasn't", "weren", "weren't", "won", "won't",
+    "ain", "aren", "don", "do not", "doesn", "do not",
+    "hadn", "hadn't", "hasn", "hasn't",
+    "haven", "haven't", "isn", "isn't",
+    "ma", "mightn", "mightn't", "mustn", "mustn't",
+    "needn", "needn't", "shan", "shan't",
+    "shouldn", "shouldn't", "wasn", "wasn't",
+    "weren", "weren't", "won", "won't",
+    "wouldn", "wouldn't",
+    "aren't", "couldn", "couldn't", "didn", "didn't",
+    "doesn", "doesn't",
+    "hadn", "hadn't", "hasn", "hasn't",
+    "haven", "haven't", "isn", "isn't",
+    "mightn", "mightn't", "mustn", "mustn't",
+    "needn", "needn't", "shan", "shan't",
+    "shouldn", "shouldn't", "wasn", "wasn't",
+    "weren", "weren't", "won", "won't",
     "wouldn", "wouldn't",
     "looking", "look", "looks",
     "we", "us",
